@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading — Asiatic Black Bear</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --surface2: #f2efe8;
+    --border: #ddd9ce;
+    --border2: #c8c3b5;
+    --text: #1a1915;
+    --text2: #5a5750;
+    --text3: #9a9590;
+    --accent: #1a4a7a;
+    --accent-light: #e8f0f8;
+    --accent-mid: #4a7aaa;
+    --green: #2d6a4f;
+    --green-light: #e8f4ee;
+    --red: #8b2020;
+    --red-light: #faeaea;
+    --amber: #7a4a10;
+    --amber-light: #fdf3e0;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  .site-header {
+    background: var(--accent); color: #fff; padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px; position: sticky; top: 0; z-index: 100;
+  }
+  .site-header .brand { font-family: 'Lora', serif; font-size: 17px; font-weight: 600; letter-spacing: .3px; }
+  .site-header .brand span { font-weight: 400; opacity: .75; font-size: 13px; margin-left: 8px; }
+  .header-timer {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+    border-radius: 8px; padding: 6px 14px;
+  }
+  .header-timer .t-val { font-size: 16px; font-weight: 500; letter-spacing: 1px; min-width: 54px; }
+  .header-timer .t-btn {
+    font-size: 12px; background: rgba(255,255,255,.18); border: none;
+    border-radius: 6px; color: #fff; padding: 4px 10px; cursor: pointer; transition: background .15s;
+  }
+  .header-timer .t-btn:hover { background: rgba(255,255,255,.3); }
+
+  .intro-banner {
+    background: var(--accent-light); border-bottom: 1px solid var(--border);
+    padding: .85rem 2rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+  }
+  .intro-banner .tag {
+    font-size: 11px; font-weight: 500; letter-spacing: .6px; text-transform: uppercase;
+    color: var(--accent); background: #fff; border: 1px solid var(--border);
+    border-radius: 6px; padding: 3px 10px;
+  }
+  .intro-banner p { font-size: 13px; color: var(--text2); }
+
+  .layout {
+    display: grid; grid-template-columns: 1fr 440px; gap: 0;
+    max-width: 1280px; margin: 0 auto; height: calc(100vh - 56px - 44px);
+  }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; height: auto; } .passage-col { height: 60vh; } }
+
+  .passage-col { overflow-y: auto; padding: 2rem 2.5rem; border-right: 1px solid var(--border); }
+  .questions-col { overflow-y: auto; padding: 1.5rem; background: var(--surface2); }
+
+  .passage-title { font-family: 'Lora', serif; font-size: 22px; font-weight: 600; line-height: 1.35; margin-bottom: 4px; }
+  .passage-meta { font-size: 12px; color: var(--text3); margin-bottom: 1.75rem; font-style: italic; }
+  .para { font-family: 'Lora', serif; font-size: 15px; line-height: 1.85; margin-bottom: 1.25rem; }
+  .para-label {
+    display: inline-block; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500;
+    letter-spacing: .5px; background: var(--accent); color: #fff;
+    border-radius: 4px; padding: 1px 7px; margin-right: 8px; vertical-align: middle;
+  }
+
+  .sec-header { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; }
+  .sec-num {
+    font-size: 11px; font-weight: 500; letter-spacing: .5px; color: var(--accent);
+    background: var(--accent-light); border: 1px solid var(--border);
+    border-radius: 6px; padding: 3px 10px; white-space: nowrap;
+  }
+  .sec-title { font-size: 13px; font-weight: 500; }
+  .sec-instruction {
+    font-size: 12.5px; color: var(--text2); background: var(--amber-light);
+    border-left: 3px solid #e9a84c; border-radius: 0 6px 6px 0;
+    padding: 8px 12px; margin-bottom: 1rem; line-height: 1.6;
+  }
+
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1rem; margin-bottom: .75rem; transition: border-color .15s;
+  }
+  .q-card:hover { border-color: var(--border2); }
+  .q-num { font-size: 10px; font-weight: 500; letter-spacing: .5px; text-transform: uppercase; color: var(--text3); margin-bottom: 5px; }
+  .q-text { font-family: 'Lora', serif; font-size: 13.5px; line-height: 1.65; color: var(--text); margin-bottom: 10px; }
+
+  /* Summary fill inputs */
+  .summary-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: .75rem;
+    font-family: 'Lora', serif; font-size: 13.5px; line-height: 2.2; color: var(--text);
+  }
+  .summary-box p { margin-bottom: .5rem; }
+  .fill-blank {
+    display: inline-block; position: relative;
+  }
+  .fill-blank input {
+    padding: 2px 8px; font-size: 13px; font-family: 'DM Sans', sans-serif;
+    border: none; border-bottom: 2px solid var(--border2);
+    background: transparent; color: var(--text); outline: none;
+    width: 140px; transition: border-color .15s;
+  }
+  .fill-blank input:focus { border-color: var(--accent); }
+  .fill-blank input.correct { border-color: var(--green); color: var(--green); background: var(--green-light); border-radius: 4px; padding: 2px 8px; }
+  .fill-blank input.wrong { border-color: var(--red); color: var(--red); background: var(--red-light); border-radius: 4px; padding: 2px 8px; }
+  .q-label { font-size: 11px; color: var(--accent); font-family: 'DM Sans', sans-serif; font-weight: 500; margin-right: 2px; }
+
+  /* YNG options */
+  .yng-opts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .yng-btn {
+    padding: 5px 14px; font-size: 12px; font-weight: 500;
+    border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+    background: var(--surface2); color: var(--text2); transition: all .15s;
+  }
+  .yng-btn:hover { background: var(--accent-light); border-color: var(--accent-mid); color: var(--accent); }
+  .yng-btn.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .yng-btn.correct { background: var(--green-light); border-color: var(--green); color: var(--green); }
+  .yng-btn.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); }
+  .yng-btn.show-correct { background: var(--green-light); border-color: var(--green); color: var(--green); }
+
+  /* MC options */
+  .mc-opts { display: flex; flex-direction: column; gap: 5px; }
+  .mc-opt {
+    display: flex; align-items: flex-start; gap: 8px; padding: 7px 10px;
+    border: 1px solid var(--border); border-radius: 7px; cursor: pointer;
+    font-size: 13px; color: var(--text); background: var(--surface2);
+    transition: all .15s; line-height: 1.5;
+  }
+  .mc-opt:hover { background: var(--accent-light); border-color: var(--accent-mid); }
+  .mc-opt .mc-letter { font-weight: 500; color: var(--accent); min-width: 16px; flex-shrink: 0; margin-top: 1px; }
+  .mc-opt.selected { background: var(--accent-light); border-color: var(--accent); }
+  .mc-opt.correct { background: var(--green-light); border-color: var(--green); }
+  .mc-opt.correct .mc-letter { color: var(--green); }
+  .mc-opt.wrong { background: var(--red-light); border-color: var(--red); }
+  .mc-opt.wrong .mc-letter { color: var(--red); }
+  .mc-opt.show-correct { background: var(--green-light); border-color: var(--green); }
+  .mc-opt.show-correct .mc-letter { color: var(--green); }
+
+  /* Title match */
+  .title-opts { display: flex; flex-direction: column; gap: 5px; }
+  .title-opt {
+    display: flex; align-items: flex-start; gap: 8px; padding: 7px 10px;
+    border: 1px solid var(--border); border-radius: 7px; cursor: pointer;
+    font-size: 13px; color: var(--text); background: var(--surface2);
+    transition: all .15s; line-height: 1.5;
+  }
+  .title-opt:hover { background: var(--accent-light); border-color: var(--accent-mid); }
+  .title-opt .t-letter { font-weight: 500; color: var(--accent); min-width: 16px; flex-shrink: 0; }
+  .title-opt.selected { background: var(--accent-light); border-color: var(--accent); }
+  .title-opt.correct { background: var(--green-light); border-color: var(--green); }
+  .title-opt.correct .t-letter { color: var(--green); }
+  .title-opt.wrong { background: var(--red-light); border-color: var(--red); }
+  .title-opt.wrong .t-letter { color: var(--red); }
+  .title-opt.show-correct { background: var(--green-light); border-color: var(--green); }
+  .title-opt.show-correct .t-letter { color: var(--green); }
+
+  .submit-section { padding: 1rem 0 .5rem; }
+  .submit-btn {
+    width: 100%; padding: 11px; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500; background: var(--accent); color: #fff;
+    border: none; border-radius: var(--radius); cursor: pointer; transition: background .15s;
+  }
+  .submit-btn:hover { background: #0f3360; }
+  .submit-btn:disabled { background: var(--border); color: var(--text3); cursor: not-allowed; }
+
+  .result-card {
+    display: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.5rem; margin-top: 1rem; text-align: center;
+  }
+  .result-card.show { display: block; animation: fadeUp .4s ease; }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: none; } }
+
+  .band-number { font-family: 'Lora', serif; font-size: 56px; font-weight: 600; color: var(--accent); line-height: 1; }
+  .band-sub { font-size: 13px; color: var(--text2); margin-top: 4px; margin-bottom: 1.25rem; }
+
+  .score-pills { display: flex; gap: 8px; justify-content: center; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .pill { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; min-width: 76px; }
+  .pill-num { font-size: 20px; font-weight: 500; }
+  .pill-lbl { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  .band-chart { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; margin-bottom: 1.25rem; }
+  .band-chart th { font-size: 10px; font-weight: 500; letter-spacing: .4px; text-transform: uppercase; color: var(--text3); padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  .band-chart td { padding: 6px 8px; border-bottom: 1px solid var(--border); color: var(--text2); }
+  .band-chart tr.active td { background: var(--accent-light); color: var(--accent); font-weight: 500; }
+
+  .result-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+  .action-btn {
+    padding: 8px 18px; font-family: 'DM Sans', sans-serif; font-size: 13px;
+    border: 1px solid var(--border2); border-radius: 8px; cursor: pointer;
+    background: var(--surface2); color: var(--text); transition: all .15s;
+  }
+  .action-btn:hover { background: var(--accent-light); border-color: var(--accent-mid); color: var(--accent); }
+
+  .ak-title { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .5px; color: var(--text3); margin-bottom: 8px; text-align: left; }
+  .ak-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 5px; margin-bottom: 1rem; }
+  .ak-item {
+    font-size: 12px; padding: 5px 8px; border-radius: 6px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--surface2); border: 1px solid var(--border);
+  }
+  .ak-item.ak-right { background: var(--green-light); border-color: #97c459; color: var(--green); }
+  .ak-item.ak-wrong { background: var(--red-light); border-color: #f09595; color: var(--red); }
+  .ak-item .aq-n { font-weight: 500; }
+  .ak-item .aq-a { font-style: italic; font-size: 11px; max-width: 90px; text-align: right; }
+
+  ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">IELTS Reading <span>Academic · Practice Test</span></div>
+  <div class="header-timer">
+    <span class="t-val" id="timer">30:00</span>
+    <button class="t-btn" id="tbtn" onclick="toggleTimer()">&#9654; Start</button>
+  </div>
+</header>
+
+<div class="intro-banner">
+  <span class="tag">Academic Reading</span>
+  <p>1 passage &nbsp;·&nbsp; 15 questions (Summary Completion × 7, Yes/No/Not Given × 5, Multiple Choice × 2, Best Title × 1) &nbsp;·&nbsp; Recommended time: 30 minutes</p>
+</div>
+
+<div class="layout">
+
+  <!-- PASSAGE -->
+  <div class="passage-col">
+    <h1 class="passage-title">Asiatic Black Bear</h1>
+    <p class="passage-meta">Adapted from an IELTS Academic Reading passage</p>
+
+    <p class="para">Known as a moon bear, Jasper is an Asiatic black bear with a yellow crescent on his chest. The bear came to the Animals Asia Moon Bear Rescue Centre in Chengdu, China, from a bear farm in 2000.</p>
+
+    <p class="para">When Jasper arrived, rescuers had to cut Jasper out of a tiny "crush cage." Bear bile has been used in traditional Chinese medicine and fetches a high price. The wholesale price is approximately 4,000 yuan (approximately $580) per kilogram with each bear producing up to 5 kilograms every year in China. But it comes at a high price.</p>
+
+    <p class="para">Jasper normally spent 15 years in a cage. Other bears spend up to 25 years without moving in cages no bigger than their bodies. Bears are milked for bile twice a day. In China, farmers use a catheter inserted into the gall bladder or permanently open wound. In Vietnam, farmers use long hypodermic needles.</p>
+
+    <p class="para">The Animals Asia has rescued 260 bears from Chinese bear farms over the past 10 years. These bears are lucky. The official number of reared bears in China is 7,000, but the Animals Asia fears the real figure is close to 10,000.</p>
+
+    <p class="para">In spite of the obvious cruelty, bear farming is legal in China. Whilst the Convention on International Trade in Endangered Species lists Asiatic black bears as being at the highest level of endangerment, China grants them only second-level protection, allowing them to be farmed. Although some have reported there are 15,000 bears, its figure is not a true estimate of the remaining wild population in China.</p>
+
+    <p class="para">Bear farming is also practiced in Vietnam where it is illegal but remains common due to a lack of enforcement. There are approximately 4,000 bears on Vietnamese farms but even more in Laos, Cambodia and Korea.</p>
+
+    <p class="para">Bear farming is justified on the grounds that it satisfies the local demand for bile in China, therefore decreasing the number of bears taken from the wild. Since 1989 farmers have been allowed to breed bears in captivity and hunting wild bears has been illegal. In spite of this, a lot of wild bears are still poached for their gall bladders or to restock the farms. Sometimes bears arrive at the rescue centre with missing ribs after being caught in the wild.</p>
+
+    <p class="para">Those bears that arrived at the centre have suffered from severe physical and psychological trauma. Rescued bears can't be set free into the wild due to the long-term damage caused by their incarceration. They all need surgery to get rid of damaged gall bladders and many need additional surgery and long-term medical care because of missing claws or paws, infected necrotic wounds along with broken and missing teeth caused by biting at bars or because farmers break them to make the bears less of a hazard. Also, many have liver cancer as a result of being continually milked for bile and suffer from a litany of other ailments including blindness, arthritis, peritonitis, weeping ulcers and ingrown claws.</p>
+
+    <p class="para">On the other hand, with the horrors of bear farming, the rehabilitation process is amazing and inspiring to witness. It takes around a year to rehabilitate a bear. Although some have to be kept alone for the rest of their lives, most can eventually be housed with other bears. The transition in personality from animals which are violent and fearful to ones which are trusting, inquisitive and completely at ease with people is truly remarkable. Robinson says, "I have visited the rescue centre and it changed my life." That is how powerful the bears' stories are.</p>
+
+    <p class="para">In spite of the rescue programme, bear bile extraction remains a cause of wanton and remorseless abuse. It is difficult to change attitudes when bear bile has been used in Chinese medicine for over 3,000 years to cope with "heat-related" ailments, such as eye conditions and liver disease. These days, it is used to treat conditions from hangovers to haemorrhoids. There is some evidence from western medicine that a synthetic version of the active ingredient in bear bile, ursodeoxycholic acid, is able to treat a range of disorders including hepatitis C. But traditional Chinese medicine still insists on using natural bear bile which is often contaminated with pus, blood, urine and faeces. Although healthy bear bile is free-flowing and orangey-green, veterinarians describe bile leaking from the diseased gall bladders of rescued bears as "black sludge."</p>
+
+    <p class="para">The half-moon bear rescue project raises a number of critical questions. For instance, why do bears show large individual differences in response to persecution and variations in recovery? Rescued bears are powerful ambassadors, but should so much time and money be invested in saving the lives of individuals who will not make any direct contributions to saving their species? How can people from outside China work to free bears whilst respecting their Chinese colleagues and remaining sensitive to cultural tradition?</p>
+
+    <p class="para">Efforts to quit bear farming will continue. Soon after Robinson established the Animals Asia in 1998, she negotiated an agreement with the Chinese government to work towards the eradication of bear farming. All farmers are cruel, but the very worst are identified for closure by the government and the farmers have their licences revoked. It is bears from these farms that come to the rescue centre. The Animals Asia compensates the farmers so that they can begin another business or retire. More than 40 farms have so far been closed, and China has not issued any new licences since 1994.</p>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div class="questions-col" id="qcol">
+
+    <!-- Summary Completion Q1-7 -->
+    <div class="sec-header">
+      <span class="sec-num">Questions 1–7</span>
+      <span class="sec-title">Summary Completion</span>
+    </div>
+    <div class="sec-instruction">
+      Complete the summary below. Choose <strong>NO MORE THAN THREE WORDS</strong> from the passage for each answer.
+    </div>
+
+    <div class="summary-box">
+      <p>In 2000 Jasper, an Asiatic black bear in China was called a moon bear due to having a
+        <span class="fill-blank"><span class="q-label">1.</span><input type="text" id="q1" placeholder="…" autocomplete="off" spellcheck="false"></span>
+        on the chest.
+      </p>
+      <p>Whilst bear farming is illegal, it is prevalent because of weak
+        <span class="fill-blank"><span class="q-label">2.</span><input type="text" id="q2" placeholder="…" autocomplete="off" spellcheck="false"></span>
+        in Vietnam.
+      </p>
+      <p>Since 1989 hunting wild bears has been illegal in China, but breeding bears in the farmland is not prohibited. At intervals, bears are delivered to the rescue centre without
+        <span class="fill-blank"><span class="q-label">3.</span><input type="text" id="q3" placeholder="…" autocomplete="off" spellcheck="false"></span>
+        by poachers.
+      </p>
+      <p>Most bears that arrived at the centre have experienced
+        <span class="fill-blank"><span class="q-label">4.</span><input type="text" id="q4" placeholder="…" autocomplete="off" spellcheck="false"></span>
+        of both physical and psychological problems.
+      </p>
+      <p>Besides,
+        <span class="fill-blank"><span class="q-label">5.</span><input type="text" id="q5" placeholder="…" autocomplete="off" spellcheck="false"></span>
+        is caused by extracting the bile from the bear's gall.
+      </p>
+      <p>Over 3,000 years the Chinese have made use of the bile for healing illness related to both
+        <span class="fill-blank"><span class="q-label">6.</span><input type="text" id="q6a" placeholder="…" style="width:90px" autocomplete="off" spellcheck="false"></span>
+        and
+        <span class="fill-blank"><input type="text" id="q6b" placeholder="…" style="width:90px" autocomplete="off" spellcheck="false"></span>.
+      </p>
+      <p>In 1998 the Animals Asia was established by Robinson. She negotiated with the Chinese government to eliminate
+        <span class="fill-blank"><span class="q-label">7.</span><input type="text" id="q7" placeholder="…" autocomplete="off" spellcheck="false"></span>.
+      </p>
+    </div>
+
+    <!-- YES/NO/NOT GIVEN Q8-12 -->
+    <div class="sec-header" style="margin-top:.75rem">
+      <span class="sec-num">Questions 8–12</span>
+      <span class="sec-title">Yes / No / Not Given</span>
+    </div>
+    <div class="sec-instruction">
+      Do the following statements reflect the claims of the writer?<br>
+      Write <strong>YES</strong> if the statement agrees, <strong>NO</strong> if it contradicts, or <strong>NOT GIVEN</strong> if it is impossible to say.
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 8</div>
+      <div class="q-text">Jasper is an Asiatic black bear and it had grown in the wild.</div>
+      <div class="yng-opts" data-q="8" data-ans="NO">
+        <button class="yng-btn" onclick="selectYNG(this,8,'YES')">YES</button>
+        <button class="yng-btn" onclick="selectYNG(this,8,'NO')">NO</button>
+        <button class="yng-btn" onclick="selectYNG(this,8,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 9</div>
+      <div class="q-text">China is accustomed to using the bear bile as a traditional medicine from the old times.</div>
+      <div class="yng-opts" data-q="9" data-ans="YES">
+        <button class="yng-btn" onclick="selectYNG(this,9,'YES')">YES</button>
+        <button class="yng-btn" onclick="selectYNG(this,9,'NO')">NO</button>
+        <button class="yng-btn" onclick="selectYNG(this,9,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 10</div>
+      <div class="q-text">The bile from the bear's gall is extracted every day.</div>
+      <div class="yng-opts" data-q="10" data-ans="YES">
+        <button class="yng-btn" onclick="selectYNG(this,10,'YES')">YES</button>
+        <button class="yng-btn" onclick="selectYNG(this,10,'NO')">NO</button>
+        <button class="yng-btn" onclick="selectYNG(this,10,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 11</div>
+      <div class="q-text">Even though bear bile use has spread among the Chinese, it had no effect on them.</div>
+      <div class="yng-opts" data-q="11" data-ans="NO">
+        <button class="yng-btn" onclick="selectYNG(this,11,'YES')">YES</button>
+        <button class="yng-btn" onclick="selectYNG(this,11,'NO')">NO</button>
+        <button class="yng-btn" onclick="selectYNG(this,11,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 12</div>
+      <div class="q-text">In 1998 Robinson has reported the Animals Asia to the United Nations.</div>
+      <div class="yng-opts" data-q="12" data-ans="NOT GIVEN">
+        <button class="yng-btn" onclick="selectYNG(this,12,'YES')">YES</button>
+        <button class="yng-btn" onclick="selectYNG(this,12,'NO')">NO</button>
+        <button class="yng-btn" onclick="selectYNG(this,12,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+
+    <!-- Multiple Choice Q13-14 -->
+    <div class="sec-header" style="margin-top:.75rem">
+      <span class="sec-num">Questions 13–14</span>
+      <span class="sec-title">Multiple Choice</span>
+    </div>
+    <div class="sec-instruction">Choose the correct letter A, B, C or D.</div>
+
+    <div class="q-card">
+      <div class="q-num">Question 13</div>
+      <div class="q-text">The writer reports that bear bile has been prevalent in China due to:</div>
+      <div class="mc-opts" data-q="13" data-ans="D">
+        <div class="mc-opt" onclick="selectMC(this,13,'A')"><span class="mc-letter">A</span><span>Working a sense of beauty for women.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,13,'B')"><span class="mc-letter">B</span><span>Using traditional medicine and a little expense.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,13,'C')"><span class="mc-letter">C</span><span>Delaying the ageing and relieving mental fatigue.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,13,'D')"><span class="mc-letter">D</span><span>Using traditional medicine and its price being skyrocketing.</span></div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 14</div>
+      <div class="q-text">Jill Robinson founded the Animals Asia in 1998 in order to:</div>
+      <div class="mc-opts" data-q="14" data-ans="C">
+        <div class="mc-opt" onclick="selectMC(this,14,'A')"><span class="mc-letter">A</span><span>Protect animals in Asian zoos.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,14,'B')"><span class="mc-letter">B</span><span>Promote the bear rescue project to the United Nations.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,14,'C')"><span class="mc-letter">C</span><span>Protect the bear and prohibit brutal farming in Asia.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,14,'D')"><span class="mc-letter">D</span><span>Support bear farms.</span></div>
+      </div>
+    </div>
+
+    <!-- Best Title Q15 -->
+    <div class="sec-header" style="margin-top:.75rem">
+      <span class="sec-num">Question 15</span>
+      <span class="sec-title">Best Title</span>
+    </div>
+    <div class="sec-instruction">Choose the most suitable title for Reading Passage 2 from the list below (A–E).</div>
+
+    <div class="q-card">
+      <div class="q-num">Question 15</div>
+      <div class="q-text">Which is the most suitable title for this passage?</div>
+      <div class="title-opts" data-q="15" data-ans="A">
+        <div class="title-opt" onclick="selectTitle(this,15,'A')"><span class="t-letter">A</span><span>Cruel bear bile business</span></div>
+        <div class="title-opt" onclick="selectTitle(this,15,'B')"><span class="t-letter">B</span><span>Increasing the bear bile supply</span></div>
+        <div class="title-opt" onclick="selectTitle(this,15,'C')"><span class="t-letter">C</span><span>Traditional Chinese medicine</span></div>
+        <div class="title-opt" onclick="selectTitle(this,15,'D')"><span class="t-letter">D</span><span>Rescue project forward</span></div>
+        <div class="title-opt" onclick="selectTitle(this,15,'E')"><span class="t-letter">E</span><span>Bear farming enforcement</span></div>
+      </div>
+    </div>
+
+    <div class="submit-section">
+      <button class="submit-btn" id="submitBtn" onclick="submitTest()">Submit all answers</button>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div style="font-size:12px;color:var(--text3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Estimated IELTS Band</div>
+      <div class="band-number" id="bandNum">—</div>
+      <div class="band-sub" id="bandDesc">—</div>
+      <div class="score-pills">
+        <div class="pill"><div class="pill-num" id="scTotal">—</div><div class="pill-lbl">Total / 15</div></div>
+        <div class="pill"><div class="pill-num" id="scSum">—</div><div class="pill-lbl">Summary / 7</div></div>
+        <div class="pill"><div class="pill-num" id="scYNG">—</div><div class="pill-lbl">Y/N/NG / 5</div></div>
+        <div class="pill"><div class="pill-num" id="scMC">—</div><div class="pill-lbl">MC+Title / 3</div></div>
+      </div>
+      <table class="band-chart">
+        <thead><tr><th>Score</th><th>Band</th><th>Proficiency</th></tr></thead>
+        <tbody id="bandBody"></tbody>
+      </table>
+      <div class="ak-title" style="margin-top:.75rem">Answer summary</div>
+      <div class="ak-grid" id="akGrid"></div>
+      <div class="result-actions">
+        <button class="action-btn" onclick="location.reload()">&#8635; Retry test</button>
+        <button class="action-btn" onclick="window.print()">&#128438; Print</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const ANSWERS = {
+  1: 'yellow crescent',
+  2: 'enforcement',
+  3: 'ribs',
+  4: 'trauma',
+  5: 'liver cancer',
+  '6a': 'eyes',
+  '6b': 'liver',
+  7: 'bear farming',
+  8: 'NO',
+  9: 'YES',
+  10: 'YES',
+  11: 'NO',
+  12: 'NOT GIVEN',
+  13: 'D',
+  14: 'C',
+  15: 'A'
+};
+
+const BAND_MAP = [
+  {min:15,max:15,band:'8.5 – 9.0',level:'Expert'},
+  {min:14,max:14,band:'8.0',level:'Very good'},
+  {min:13,max:13,band:'7.5',level:'Good'},
+  {min:11,max:12,band:'7.0',level:'Competent'},
+  {min:10,max:10,band:'6.5',level:'Competent'},
+  {min:8,max:9,band:'6.0',level:'Modest'},
+  {min:7,max:7,band:'5.5',level:'Modest'},
+  {min:5,max:6,band:'5.0',level:'Limited'},
+  {min:3,max:4,band:'4.5',level:'Limited'},
+  {min:0,max:2,band:'4.0 or below',level:'Extremely limited'},
+];
+
+const userAnswers = {};
+let timerInterval = null, seconds = 1800, running = false;
+
+function pad(n){ return n.toString().padStart(2,'0'); }
+function updateTimerDisplay(){ document.getElementById('timer').textContent = pad(Math.floor(seconds/60))+':'+pad(seconds%60); }
+function toggleTimer(){
+  const btn = document.getElementById('tbtn');
+  if(!running){
+    timerInterval = setInterval(()=>{ seconds--; updateTimerDisplay(); if(seconds<=0){ clearInterval(timerInterval); submitTest(); } },1000);
+    running = true; btn.textContent = '⏸ Pause';
+  } else {
+    clearInterval(timerInterval); running = false; btn.textContent = '▶ Resume';
+  }
+}
+
+function selectYNG(el, q, val){
+  if(document.getElementById('submitBtn').disabled) return;
+  el.closest('.yng-opts').querySelectorAll('.yng-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  userAnswers[q] = val;
+}
+function selectMC(el, q, val){
+  if(document.getElementById('submitBtn').disabled) return;
+  el.closest('.mc-opts').querySelectorAll('.mc-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  userAnswers[q] = val;
+}
+function selectTitle(el, q, val){
+  if(document.getElementById('submitBtn').disabled) return;
+  el.closest('.title-opts').querySelectorAll('.title-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  userAnswers[q] = val;
+}
+
+function normalise(str){ return (str||'').trim().toLowerCase().replace(/\s+/g,' '); }
+
+function submitTest(){
+  clearInterval(timerInterval); running = false;
+  document.getElementById('tbtn').textContent = '⏹ Ended';
+  document.getElementById('submitBtn').disabled = true;
+
+  let total=0, sumScore=0, yngScore=0, mcScore=0;
+  const akItems = [];
+
+  // Summary Q1-7
+  const fillMap = [
+    {id:'q1', key:1},
+    {id:'q2', key:2},
+    {id:'q3', key:3},
+    {id:'q4', key:4},
+    {id:'q5', key:5},
+    {id:'q6a', key:'6a'},
+    {id:'q6b', key:'6b'},
+    {id:'q7', key:7},
+  ];
+  fillMap.forEach(({id, key})=>{
+    const inp = document.getElementById(id);
+    if(!inp) return;
+    inp.disabled = true;
+    const given = normalise(inp.value);
+    const correct = normalise(ANSWERS[key]);
+    const isRight = given === correct;
+    if(isRight){ total++; sumScore++; inp.classList.add('correct'); }
+    else { inp.classList.add('wrong'); }
+    const label = key==='6a'?'6a':key==='6b'?'6b':key;
+    akItems.push({q:'Q'+label, given: inp.value.trim()||'—', correct: ANSWERS[key], right: isRight});
+  });
+
+  // YES/NO/NG Q8-12
+  for(let q=8; q<=12; q++){
+    const container = document.querySelector(`.yng-opts[data-q="${q}"]`);
+    const correct = ANSWERS[q];
+    const given = userAnswers[q] || null;
+    const isRight = given === correct;
+    if(isRight){ total++; yngScore++; }
+    container.querySelectorAll('.yng-btn').forEach(b=>{
+      const v = b.textContent.trim();
+      b.disabled = true;
+      if(v === correct && !isRight) b.classList.add('show-correct');
+      if(v === given){ b.classList.remove('selected'); b.classList.add(isRight?'correct':'wrong'); }
+    });
+    akItems.push({q:'Q'+q, given: given||'—', correct, right: isRight});
+  }
+
+  // MC Q13-14
+  for(let q=13; q<=14; q++){
+    const container = document.querySelector(`.mc-opts[data-q="${q}"]`);
+    const correct = ANSWERS[q];
+    const given = userAnswers[q] || null;
+    const isRight = given === correct;
+    if(isRight){ total++; mcScore++; }
+    container.querySelectorAll('.mc-opt').forEach(opt=>{
+      const v = opt.querySelector('.mc-letter').textContent.trim();
+      opt.style.cursor = 'default';
+      if(v === correct && !isRight) opt.classList.add('show-correct');
+      if(v === given){ opt.classList.remove('selected'); opt.classList.add(isRight?'correct':'wrong'); }
+    });
+    akItems.push({q:'Q'+q, given: given||'—', correct, right: isRight});
+  }
+
+  // Title Q15
+  const tContainer = document.querySelector(`.title-opts[data-q="15"]`);
+  const tCorrect = ANSWERS[15];
+  const tGiven = userAnswers[15] || null;
+  const tRight = tGiven === tCorrect;
+  if(tRight){ total++; mcScore++; }
+  tContainer.querySelectorAll('.title-opt').forEach(opt=>{
+    const v = opt.querySelector('.t-letter').textContent.trim();
+    opt.style.cursor = 'default';
+    if(v === tCorrect && !tRight) opt.classList.add('show-correct');
+    if(v === tGiven){ opt.classList.remove('selected'); opt.classList.add(tRight?'correct':'wrong'); }
+  });
+  akItems.push({q:'Q15', given: tGiven||'—', correct: tCorrect, right: tRight});
+
+  const band = BAND_MAP.find(b=>total>=b.min && total<=b.max);
+  document.getElementById('bandNum').textContent = band.band;
+  document.getElementById('bandDesc').textContent = band.level;
+  document.getElementById('scTotal').textContent = total+'/15';
+  document.getElementById('scSum').textContent = sumScore+'/7';
+  document.getElementById('scYNG').textContent = yngScore+'/5';
+  document.getElementById('scMC').textContent = mcScore+'/3';
+
+  const tbody = document.getElementById('bandBody');
+  BAND_MAP.forEach(b=>{
+    const tr = document.createElement('tr');
+    const range = b.min===b.max ? b.min : b.min+'–'+b.max;
+    tr.innerHTML = `<td>${range}</td><td>${b.band}</td><td>${b.level}</td>`;
+    if(b===band) tr.classList.add('active');
+    tbody.appendChild(tr);
+  });
+
+  const grid = document.getElementById('akGrid');
+  akItems.forEach(item=>{
+    const div = document.createElement('div');
+    div.className = 'ak-item '+(item.right?'ak-right':'ak-wrong');
+    div.innerHTML = `<span class="aq-n">${item.q}</span><span class="aq-a">${item.right ? item.given : item.correct}</span>`;
+    grid.appendChild(div);
+  });
+
+  const rc = document.getElementById('resultCard');
+  rc.classList.add('show');
+  rc.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>
